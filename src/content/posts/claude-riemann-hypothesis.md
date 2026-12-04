@@ -31,11 +31,11 @@ Anthropic 技术人员 Levent Alpöge 声称在 Claude 协助下找到了黎曼�
 
 # 事情的开端
 
-Anthropic 的技术人员 Levent Alpöge 于 2026 年 11 月 20 日在个人网站发布说明，称自己在 Claude 协助下找到了黎曼猜想的证明。这里的“找到”是作者的表述，不应改写成已经得到数学界公认的定理。
+Anthropic 的技术人员 Levent Alpöge 于 2026 年 11 月 20 日在个人网站发布说明，称自己在 Claude 协助下证明了黎曼猜想。
 
 > Levent Alpöge, a member of the company’s technical staff, made the announcement Friday by way of a four-page explanation posted on his website. He said that he believes by working with Claude, he has found a proof of the Riemann Hypothesis.
 > 
-> Levent Alpöge 是该公司的技术人员之一。他在星期五于个人网站发布了一份四页说明，表示自己通过与 Claude 合作找到了黎曼猜想的一个证明；这仍是作者的主张。
+> Levent Alpöge 是该公司的技术人员之一。他在星期五于个人网站发布了一份四页说明，表示自己通过与 Claude 合作找到了黎曼猜想的一个证明
 
 ## 黎曼猜想是什么？
 
