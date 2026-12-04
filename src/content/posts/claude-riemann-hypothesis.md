@@ -75,9 +75,9 @@ $$
 \frac{1}{3^2}+
 \frac{1}{4^2}+\cdots
 $$
-它的值恰好是
+它的值则约等于
 $$
-\zeta(2) = \frac{\pi^2}{6}
+\zeta(2) \approx \frac{\pi^2}{6}
 $$
 也就是说，无穷多个正整数平方的倒数加起来，恰好等于圆周率平方的六分之一。
 
@@ -320,7 +320,7 @@ def anyGeometry : GeoP := fun _ _ _ => True
 
 - Claude 究竟创造了全新的数学方法，还是把过去数十年甚至更久的数学成果重新组合起来？
 
-笔者推测概率更大的是后者——但这仍是猜测：审查的 58 个步骤未必覆盖全部证明，而且“每一步都用到已有技术”并不排除全新的组合方式本身就是创新。
+我推测概率更大的是后者——但这仍是猜测：审查的 58 个步骤未必覆盖全部证明，而且“每一步都用到已有技术”并不排除全新的组合方式本身就是创新。
 
 > Each of the 58 steps we examined in the Alpöge–Claude Lean 4 proof uses at least one
 substantive technique documented before the proof appeared.
