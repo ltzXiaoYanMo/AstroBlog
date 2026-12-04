@@ -6,9 +6,9 @@ category: 技术分享
 tags:
   - 技术分享
 slug: claude-riemann-hypothesis
-zhihu-title:
+zhihu-title: Claude 据称证明了黎曼猜想，然后被打假。但是打假又被打假？ —— Claude 与黎曼猜想
 zhihu-topics: []
-zhihu-link:
+zhihu-link: https://zhuanlan.zhihu.com/p/2112330184691138949
 ---
 **本文部分公式、理论采用 AI 辅助校对；关键结论仍应以原始材料和独立复核为准。**
 
