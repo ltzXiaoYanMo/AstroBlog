@@ -75,9 +75,9 @@ $$
 \frac{1}{3^2}+
 \frac{1}{4^2}+\cdots
 $$
-它则约等于
+它的值恰好是
 $$
-\zeta(2) \approx \frac{\pi^2}{6}
+\zeta(2) = \frac{\pi^2}{6}
 $$
 也就是说，无穷多个正整数平方的倒数加起来，恰好等于圆周率平方的六分之一。
 
@@ -151,17 +151,15 @@ $$
 $$
 其中
 $$
-1{,}069{,}122=2\times3^2\times7\times101^2,\qquad
-1{,}071{,}105=5\times178{,}187
+1{,}069{,}122=2\times3\times178{,}187,\qquad
+1{,}071{,}105=3\times5\times7\times101^2
 $$
 
 现在假设只知道 $N$，不知道右侧的两个因数，再尝试把它们找出来。
 
 如果你不靠计算器或者计算机什么东西硬算出来，~~要么你就是知道这个梗要么你就是在吹b~~
 
-RSA 的经典安全性假设之一，是大整数分解在适当参数下具有计算困难性；不过实际协议还涉及密钥长度、填充、实现和密钥管理等环节。
-
-但对于密码学的冲击力不够大，所以没有掀起来多大波澜。
+RSA 的经典安全性假设之一，是大整数分解在适当参数下具有计算困难性；不过实际协议还涉及密钥长度、填充、实现和密钥管理等环节。换句话说，即使 RH 被证明，也不会直接动摇现有密码体系——但它在数学界掀起的波澜，可一点也不小。
 
 # 理清时间线
 
@@ -180,7 +178,7 @@ RSA 的经典安全性假设之一，是大整数分解在适当参数下具有�
 
 ## 重大申明
 
-时间过得很快，到了 2026 年 11 月 20 日。A出的一位数学家，也就是我们上文提到的 Levent Alpöge，他在博客上发了四页说明，为止轰动——他声称这一方法还解决了**广义黎曼猜想**。
+时间过得很快，到了 2026 年 11 月 20 日。A出的一位数学家，也就是我们上文提到的 Levent Alpöge，他在博客上发了四页说明，为之轰动——他声称这一方法还解决了**广义黎曼猜想**。
 
 随后，Mathlib 社区和 Lean FRO 对相关 Lean 代码进行了形式化层面的检查，确认代码能够通过 Lean 内核的验证。但这只能说明代码在当前形式系统和给定定义下类型检查通过，不能单独说明它已经证明了数学界通常所理解的完整黎曼猜想。
 
@@ -240,7 +238,7 @@ GlobalTheory.RealGeo.InGeo z.geo \to CoreP z \to \ldots \to Holds z.R z.F
 - 将除子数据（divisor datum）与 Shimura 族绑定在一起的证书 `GeoTiedP`，是通过 `tiedX_fl` 建立在 `divXFl` 之上的。
 - 用于提取该绑定关系的推论的引理 `GeoTiedP.geoTied` 和 `GeoTiedP.formsTieX`，从未被调用过。
 
-简单来说就是他从不调用，说了一句
+简单来说，这些约束要么形同虚设，要么从未被真正使用。用他的话说：
 
 > The predicate is never opened. GeoCl appears on only seven lines in the entire release—exclusively in its definition and constructor calls. No proof performs case analysis or induction on it.
 
@@ -257,12 +255,12 @@ GlobalTheory.RealGeo.InGeo z.geo \to CoreP z \to \ldots \to Holds z.R z.F
 
 <https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing>
 
-一篇**驳“Alpöge黎曼猜想证明无效”之论断的无效性**被端上台面，同时针对这篇论文的调查也涌现了出来。
+一篇**驳斥“Alpöge 黎曼猜想证明无效”这一论断的文章**被端上台面，同时针对这篇论文的调查也涌现了出来。
 
 <https://jessesingal.substack.com/p/the-strange-dark-tale-of-the-woman>
 
 在 GitHub 中，Zeng：也就是项目维护者，他指出了
-- 被质疑的恒真谓词只影响证明依赖树中的一小部分。
+- 被质疑的恒真谓词只影响证明依赖树中的一小部分（当然，关键不在占比，而在它是否位于最终定理的依赖路径上，见下文分析）。
 - 核心计算仍然依赖大量其他数学定理。
 - 最终定理不是一个简单的恒等式。
 - Nielsen 的结论并不能从这些代码现象推出。
@@ -281,7 +279,7 @@ GlobalTheory.RealGeo.InGeo z.geo \to CoreP z \to \ldots \to Holds z.R z.F
 
 第一个问题主要是形式系统的问题。只要代码通过了 Lean 内核的检查，就可以确认它符合 Lean 当前的类型规则和逻辑规则。
 
-第二个问题是形式化建模的问题。即使代码完全没有使用 `sorry`，也可能存在“形式化的命题没有准确表达原命题”的情况。证明一个写错了、写弱了或者写强了的命题，和证明原本想证明的数学命题，并不是一回事。
+第二个问题是形式化建模的问题。即使代码完全没有使用 `sorry`，也可能存在“形式化的命题没有准确表达原命题”的情况。证明一个写错了、写弱了、或者貌似更强但含义失真的命题，和证明原本想证明的数学命题，并不是一回事。
 
 第三个问题则更接近数学审查。一个叫作 `geometry` 的字段，是否真的表示几何对象？一个叫作 `height` 的量，是否真的来自相应的几何结构？这些名称本身不会赋予变量数学意义，真正重要的是定义、约束和它们在证明中的使用方式。
 
@@ -316,13 +314,13 @@ def anyGeometry : GeoP := fun _ _ _ => True
 
 你要知道，这一大堆还是 Claude 写的。~~谁也不好说Claude会不会往里面塞史山也不好说~~
 
-[Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the Riemann hypothesis - 使用 AI 辅助重组数学：Alpöge 和 Claude 的黎曼猜想证明](https://arcxiv.org/abs/2612.00887)
+[Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the Riemann hypothesis - 使用 AI 辅助重组数学：Alpöge 和 Claude 的黎曼猜想证明](https://arxiv.org/abs/2612.00887)
 
 在这个月的第一天，数学家们发布了一篇新的论文，也就是研究：
 
 - Claude 究竟创造了全新的数学方法，还是把过去数十年甚至更久的数学成果重新组合起来？
 
-不过概率最大的应该是后者
+笔者推测概率更大的是后者——但这仍是猜测：审查的 58 个步骤未必覆盖全部证明，而且“每一步都用到已有技术”并不排除全新的组合方式本身就是创新。
 
 > Each of the 58 steps we examined in the Alpöge–Claude Lean 4 proof uses at least one
 substantive technique documented before the proof appeared.
@@ -336,7 +334,7 @@ substantive technique documented before the proof appeared.
 - 代码审计者确实发现了值得讨论的定义和依赖路径；
 - 也有人针对这些质疑进行了反驳和进一步审计。
 但问题是：
-- 确实公开了，他是不是真的？
+- 确实公开了，它是不是真的？
 - 在一大堆证明，然后被反驳，反驳论文又被反驳。我们所知的信息还缺了多少？
 
 
