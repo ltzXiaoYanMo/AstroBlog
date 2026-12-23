@@ -133,7 +133,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "盐木のWebsite",
-		imgurl: "https://saltwood.top:5244/d/友链头像/盐木.jpg",
+		imgurl: "https://avatar.ski.ink",
 		desc: "Luctor et emergo.",
 		siteurl: "https://ski.ink",
 		tags: ["朋友们"],
@@ -192,7 +192,7 @@ export const friendsConfig: FriendLink[] = [
 		siteurl: "https://www.aehxy.com",
 		tags: ["朋友们"],
 		weight: 6,
-		enabled: true,
+		enabled: false,
 	},
 	{
 		title: "XieXiLin",
@@ -239,6 +239,15 @@ export const friendsConfig: FriendLink[] = [
 		weight: 1,
 		enabled: true,
 	},
+	{
+		title: "米露小窝",
+		imgurl: "https://s3.milu.ink/avatar/500.png",
+		desc: "放弃个性，就和死了没什么区别",
+		siteurl: "https://milu.ink",
+		tags: ["朋友们"],
+		weight: 1,
+		enabled: true,
+	},
 	// 团队
 	{
 		title: "MCSL2",
@@ -251,7 +260,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "LoCyanTeam",
-		imgurl: "https://www.locyan.cn/favicon.ico",
+		imgurl: "https://www.locyan.cn/upload/favicon.ico",
 		desc: "",
 		siteurl: "https://www.locyan.cn",
 		tags: ["团队"],
