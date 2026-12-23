@@ -160,7 +160,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "win2k的小站",
-		imgurl: "https://www.abjust.fun/upload/b_e04b0924f8e749918b3553c0f04cc099.jpg",
+		imgurl: "https://www.abjust.fun/avatar.jpg",
 		desc: "生活本无意义，但人类选择追寻",
 		siteurl: "https://www.abjust.fun",
 		tags: ["朋友们"],
