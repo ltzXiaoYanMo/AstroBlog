@@ -248,6 +248,15 @@ export const friendsConfig: FriendLink[] = [
 		weight: 1,
 		enabled: true,
 	},
+	{
+		title: "unify-z's blog",
+		imgurl: "https://assets.blog.uz0.xyz/cdn/imgs/avatar.png",
+		desc: "Think more, worry less.",
+		siteurl: "https://blog.unifyz.top",
+		tags: ["朋友们"],
+		weight: 1,
+		enabled: true,
+	},
 	// 团队
 	{
 		title: "MCSL2",
