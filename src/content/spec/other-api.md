@@ -8,7 +8,7 @@ date: 2026-06-30 17:26:35
 ## 天气
 主站只显示了**地级市**、**温度**、**天气情况**，调用方式为
 ```http request
-https://ymbit.cn/api/weather/today
+https://api.ymbit.cn/api/weather/today
 ```
 默认以访问用户的 IP 地址显示信息，主要有
 - ip (发起请求的公网 IP 地址)
@@ -42,7 +42,7 @@ https://ymbit.cn/api/weather/today
 ## IP地址
 主站只有显示IP地址，但不仅只有这些。
 ```http request
-https://ymbit.cn/api/ip/location
+https:/api./ymbit.cn/api/ip/location
 ```
 默认以访问用户的 IP 地址显示信息，主要有
 - ip (客户端直连 IP)
