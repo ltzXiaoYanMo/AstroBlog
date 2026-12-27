@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from "astro:content";
+import Markdown from "@components/common/Markdown.astro";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+const otherApiPost = await getEntry("spec", "other-api");
+
+if (!otherApiPost) {
+	throw new Error("Other API page content not found");
+}
+
+const { Content } = await render(otherApiPost);
+
+const title = "主站内的第三方开放服务";
+const description = "主站内使用的天气和 IP 地址等第三方开放服务接口说明。";
+---
+
+<MainGridLayout title={title} description={description}>
+	<div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-9 py-6 relative w-full">
+			<Markdown class="mt-2">
+				<Content />
+			</Markdown>
+		</div>
+	</div>
+</MainGridLayout>
